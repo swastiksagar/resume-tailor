@@ -1,7 +1,8 @@
 # Tailora – AI resume tailoring with real LaTeX PDF output
-
 Paste or upload your resume and a job description. Tailora rewrites the resume for that job, keeps your
 LaTeX template's design, and compiles a real LaTeX PDF you can edit live.
+
+<img width="1731" height="800" alt="image" src="https://github.com/user-attachments/assets/24503f29-ce23-49b7-9e74-7191e1b54c6a" />
 
 ## Requirements
 - **Node.js 18 or newer** (https://nodejs.org). Nothing else to install: there are no npm dependencies.
