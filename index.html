@@ -1,0 +1,146 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Resume Tailor Studio</title>
+<link rel="icon" type="image/svg+xml" href="favicon.svg">
+<meta name="theme-color" content="#93C5FD">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div class="shell">
+  <header class="hero">
+    <nav class="topbar">
+      <div class="brand"><span class="logo"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.4" stroke-linecap="round"><path d="M12 5v14M5 12h14"/></svg></span>Tailora</div>
+      <div class="pill-nav" id="nav">
+        <button class="on" data-t="tailor">Tailor</button><button data-t="resume">Resume</button><button data-t="job">Job</button><button data-t="output">Output</button><button data-t="settings">Settings</button>
+      </div>
+      <div class="right">
+        <span class="chip">Status: <b class="ok" id="chipStatus">Ready</b></span>
+      </div>
+    </nav>
+    <div class="hero-body">
+      <div class="hero-text">
+        <p class="date" id="date"></p>
+        <h1>Resume Tailor Studio</h1>
+        <p class="sub">Paste your resume and a job description. Your chosen AI rewrites it for the role and exports LaTeX in your own template design.</p>
+      </div>
+      <svg class="orb" viewBox="0 0 260 260" aria-hidden="true">
+        <defs><linearGradient id="g" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#fff" stop-opacity=".95"/><stop offset="1" stop-color="#93C5FD" stop-opacity=".5"/></linearGradient></defs>
+        <rect x="55" y="25" width="150" height="200" rx="22" fill="url(#g)" stroke="#fff" stroke-opacity=".8" stroke-width="2"/>
+        <rect x="80" y="55" width="60" height="9" rx="4.5" fill="#3B82F6" opacity=".7"/>
+        <rect x="80" y="78" width="100" height="7" rx="3.5" fill="#60A5FA" opacity=".6"/>
+        <rect x="80" y="96" width="90" height="7" rx="3.5" fill="#60A5FA" opacity=".6"/>
+        <path d="M62 165h38l12-28 20 56 16-38 10 10h42" fill="none" stroke="#2563EB" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/>
+      </svg>
+      <div class="chips">
+        <button class="chip chipbtn" title="Open settings">Provider: <b id="chipProv">Ollama</b></button>
+        <button class="chip chipbtn" title="Open settings">Model: <b id="chipModel">llama3.1</b></button>
+      </div>
+    </div>
+  </header>
+
+  <main class="panel" id="panel">
+    <div class="layout">
+      <div class="main">
+        <div class="stats" id="stats">
+          <article class="card stat"><h3>Match before</h3><div class="big" id="sBefore">–</div><div class="bar" id="bBefore"></div></article>
+          <article class="card stat"><h3>Match after</h3><div class="big" id="sAfter">–</div><div class="bar" id="bAfter"></div></article>
+          <article class="card stat"><h3>Keywords added</h3><div class="big" id="sAdded">–</div><div class="bar" id="bAdded"></div></article>
+        </div>
+        <div class="two">
+          <article class="card" id="cardResume">
+            <div class="ch"><h2>Your resume</h2><div class="acts"><button class="icon-btn" id="previewBtn">Preview</button><label class="icon-btn" title="Upload PDF, DOCX, TEX, ZIP, TXT or MD">Upload file<input type="file" id="file" accept=".pdf,.docx,.tex,.zip,.txt,.md,application/pdf,text/plain" hidden></label></div></div>
+            <p class="meta" id="resumeMeta">Paste text, or upload PDF, DOCX, TEX, ZIP, TXT or MD</p>
+            <textarea id="resume" class="ta" placeholder="Paste your current resume here, or upload your LaTeX zip…"></textarea>
+          </article>
+          <article class="card" id="cardJd">
+            <div class="ch"><h2>Job description</h2><button class="icon-btn" id="clearJd">Clear</button></div>
+            <p class="meta" id="jdMeta">Paste the full job posting</p>
+            <textarea id="jd" class="ta" placeholder="Paste the job description here…"></textarea>
+          </article>
+        </div>
+        <article class="card" id="cardOut">
+          <div class="ch"><h2>Tailored resume</h2>
+            <div class="acts"><button class="icon-btn" id="copy">Copy LaTeX</button><button class="icon-btn" id="dlTex">Download .tex</button><button class="icon-btn" id="overleaf">Open in Overleaf</button><button class="icon-btn primary" id="dlPdf">Save as PDF</button></div>
+          </div>
+          <p class="meta" id="outMeta">Your tailored resume appears here, in your template's design</p>
+          <div class="outgrid">
+            <div>
+              <div class="tabs" id="tabs"><button class="tab on" data-v="pv">Preview</button><button class="tab" data-v="pdf">LaTeX PDF</button><button class="tab" data-v="out">LaTeX editor</button></div>
+              <div id="pv" class="viewer pv"><p class="empty">Nothing yet. Add a resume and a job description, then select Tailor my resume.</p></div>
+              <div id="pdfView" class="viewer pdfview" hidden><p class="empty" id="pdfNote">The compiled LaTeX PDF appears here after tailoring.</p></div>
+              <div id="edView" class="viewer edsplit" hidden>
+                <div class="edpane">
+                  <div class="edbar"><span id="edState">Edit the LaTeX. The PDF updates automatically.</span><span class="acts"><label class="chk"><input type="checkbox" id="liveOn" checked> Live</label><button class="icon-btn" id="edCompile">Compile</button><button class="icon-btn" id="edReset">Reset</button></span></div>
+                  <textarea id="out" spellcheck="false" wrap="off" placeholder="LaTeX code appears here after tailoring."></textarea>
+                </div>
+                <div class="edpane" id="edPdf"><p class="empty">The compiled PDF appears here.</p></div>
+              </div>
+            </div>
+            <div class="insights">
+              <p class="meta" id="insightHint">Keyword coverage and a summary of changes appear here after tailoring.</p>
+              <div class="missing" id="missing"></div>
+              <div class="changes" id="changes" hidden><h3>What changed</h3><div id="changesBody"></div></div>
+            </div>
+          </div>
+        </article>
+      </div>
+
+      <aside class="side">
+        <article class="card run">
+          <div class="prog" id="prog" hidden><div class="pl"><span id="progLbl"></span><b id="progPct">0%</b></div><div class="track"><i id="progFill"></i></div></div>
+          <button class="go" id="go">Tailor my resume</button>
+        </article>
+        <article class="card chat">
+          <div class="ch"><h2>Activity</h2></div>
+          <div class="log" id="log"></div>
+        </article>
+      </aside>
+    </div>
+  </main>
+</div>
+<div class="overlay" id="settings" hidden>
+  <div class="sheet wide" role="dialog" aria-modal="true" aria-labelledby="setTitle">
+    <div class="ch"><h2 id="setTitle">Settings</h2><button class="icon-btn primary" id="closeSet">Done</button></div>
+    <div class="tabs stabs" id="stabs"><button class="tab on" data-s="ai">AI provider</button><button class="tab" data-s="me">Personal configuration</button></div>
+    <section id="setAi">
+      <p class="meta"><span class="dot"></span><span id="provNote">Local · runs on your machine</span></p>
+      <label>Provider<select id="provider"></select></label>
+      <label>Model<input id="model" list="models" autocomplete="off"><datalist id="models"></datalist></label>
+      <label id="keyRow">API key<input id="apiKey" type="password" placeholder="Stored in this browser only" autocomplete="off"></label>
+      <label id="baseRow">Base URL<input id="baseUrl" autocomplete="off"></label>
+      <button class="soft" id="refresh">Load Ollama models</button>
+      <button class="soft primary-soft" id="testConn">Test connection</button>
+      <p class="testres" id="testRes" role="status"></p>
+      <p class="fine">Settings are saved in this browser. API keys are only sent to your own local server and on to the provider you pick.</p>
+    </section>
+    <section id="setMe" hidden>
+      <p class="meta">Fill in what you really have, like a LinkedIn profile. When a job asks for something you list here that your resume lacks, tailoring adds it. Nothing you don't list is ever added.</p>
+      <div class="acts left"><button class="soft inline" id="profExample">Insert example</button><button class="soft inline" id="profFromResume">Add skills from my resume</button><button class="soft inline" id="profClear">Clear all</button></div>
+      <div id="profForm" class="pform"></div>
+      <p class="fine">Saved automatically in this browser. Skills and certifications are added when the job asks for them; projects and experience are added only when they match at least two keywords from the job; missing LinkedIn or GitHub links are added to your header.</p>
+    </section>
+  </div>
+</div>
+<div class="overlay" id="pvModal" hidden>
+  <div class="sheet pvsheet" role="dialog" aria-modal="true" aria-labelledby="pvTitle">
+    <div class="ch"><h2 id="pvTitle">Uploaded resume</h2><button class="icon-btn primary" id="closePv">Close</button></div>
+    <div class="tabs" id="pvTabs"><button class="tab on" data-p="tpl">Template view</button><button class="tab" data-p="orig">Original file</button></div>
+    <p class="meta" id="pvNote"></p>
+    <div class="pv pvbody" id="pvBody"></div>
+    <div class="pvbody" id="pvOrig" hidden></div>
+  </div>
+</div>
+<div id="toast" class="toast" role="status"></div>
+<div id="printRoot"></div>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/mammoth/1.6.0/mammoth.browser.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/jszip/3.10.1/jszip.min.js"></script>
+<script src="latex.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
